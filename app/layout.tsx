@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Kinasih Media Store — Langganan Digital Terpercaya",
   description:
-    "Beli langganan digital terpercaya: Netflix, Spotify, YouTube Premium, Canva, ChatGPT, dan 20+ layanan lainnya. Harga terjangkau, 800+ pelanggan puas.",
+    "Beli langganan digital terpercaya: Netflix, Spotify, YouTube Premium, Canva, ChatGPT, Claude, dan 20+ layanan lainnya. Harga terjangkau, 800+ pelanggan puas.",
 };
 
 export default function RootLayout({

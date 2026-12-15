@@ -21,7 +21,7 @@ export default function Home() {
             Langganan digital terpercaya — harga terjangkau, proses cepat
           </p>
           <p className="text-gray-500 text-sm">
-            Netflix · Spotify · YouTube · Canva · ChatGPT · dan 20+ layanan lainnya
+            Netflix · Spotify · YouTube · Canva · ChatGPT · Claude · dan 20+ layanan lainnya
           </p>
 
           <div className="flex items-center justify-center gap-4 mt-6 text-sm text-gray-500">

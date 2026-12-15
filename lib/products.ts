@@ -1,8 +1,13 @@
 export interface Plan {
   label: string;
+  /** Harga normal (pelanggan umum). */
   price: number;
+  /** Harga reseller. Kosong = paket tidak tersedia untuk reseller. */
+  resellerPrice?: number;
   note?: string;
 }
+
+export type Tier = "public" | "reseller";
 
 export interface Product {
   slug: string;
@@ -59,6 +64,16 @@ export const products: Product[] = [
     ],
   },
   {
+    slug: "disney",
+    name: "Disney+",
+    emoji: "🏰",
+    plans: [
+      { label: "1 Bulan", price: 30000, resellerPrice: 20000 },
+      { label: "2 Bulan", price: 55000, resellerPrice: 45000 },
+      { label: "3 Bulan", price: 75000, resellerPrice: 65000 },
+    ],
+  },
+  {
     slug: "vidio",
     name: "Vidio Premier",
     emoji: "📺",
@@ -105,6 +120,14 @@ export const products: Product[] = [
       { label: "1 Akun 1 Bulan", price: 10000, note: "anti screen limit" },
       { label: "1 Akun 2 Bulan", price: 20000, note: "anti screen limit" },
       { label: "1 Akun 3 Bulan", price: 25000, note: "anti screen limit" },
+    ],
+  },
+  {
+    slug: "meitu",
+    name: "Meitu",
+    emoji: "✨",
+    plans: [
+      { label: "VIP", price: 15000, resellerPrice: 10000 },
     ],
   },
   {
@@ -181,8 +204,16 @@ export const products: Product[] = [
     name: "ChatGPT Plus",
     emoji: "🤖",
     plans: [
-      { label: "Sharing 1 Bulan", price: 35000, note: "all device, full guarantee" },
-      { label: "Private 1 Bulan", price: 50000, note: "all device, full guarantee" },
+      { label: "Sharing 1 Bulan", price: 35000, resellerPrice: 30000, note: "all device, full guarantee" },
+      { label: "Private 1 Bulan", price: 150000, resellerPrice: 140000, note: "all device, full guarantee" },
+    ],
+  },
+  {
+    slug: "claude",
+    name: "Claude",
+    emoji: "🧠",
+    plans: [
+      { label: "Sharing 1 Bulan", price: 80000, resellerPrice: 75000, note: "full guarantee" },
     ],
   },
   {
@@ -211,10 +242,10 @@ export const products: Product[] = [
   },
   {
     slug: "gemini",
-    name: "Gemini Advanced",
+    name: "Gemini Plus",
     emoji: "💎",
     plans: [
-      { label: "Private 1 Bulan", price: 35000, note: "get account" },
+      { label: "3 Bulan", price: 50000, note: "free drive 400GB, full guarantee" },
     ],
   },
   {
@@ -245,6 +276,21 @@ export const products: Product[] = [
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
+}
+
+/** Harga yang berlaku untuk tier tertentu; undefined jika paket tidak dijual di tier itu. */
+export function planPrice(plan: Plan, tier: Tier): number | undefined {
+  return tier === "reseller" ? plan.resellerPrice : plan.price;
+}
+
+/** Paket yang tersedia untuk tier tertentu. */
+export function plansForTier(product: Product, tier: Tier): Plan[] {
+  return product.plans.filter((p) => planPrice(p, tier) !== undefined);
+}
+
+/** Produk yang punya minimal satu paket di tier tertentu. */
+export function productsForTier(tier: Tier): Product[] {
+  return products.filter((p) => plansForTier(p, tier).length > 0);
 }
 
 export function formatPrice(price: number): string {
